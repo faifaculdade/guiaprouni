@@ -135,7 +135,7 @@ header{position:sticky;top:2px;z-index:50;background:rgba(255,255,255,.95);backd
 .nav{max-width:1180px;margin:auto;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:22px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Space Grotesk';font-weight:600;letter-spacing:-.02em;font-size:15px;color:var(--text)}
 .logo-icon{
-  width:32px;height:32px;
+  width:auto;height:auto;
   border-radius:6px;
   display:grid;place-items:center;
   overflow:hidden;
@@ -144,7 +144,7 @@ header{position:sticky;top:2px;z-index:50;background:rgba(255,255,255,.95);backd
   font-size:14px;font-weight:700;
   flex-shrink:0;
 }
-.logo-icon img{width:100%;height:100%;object-fit:cover;display:block}
+.logo-icon img{width:75px;height:100%;object-fit:cover;display:block;padding:4px;}
 .logo-icon .fallback{display:none}
 .logo-icon.no-img img{display:none}
 .logo-icon.no-img .fallback{display:grid;place-items:center;width:100%;height:100%}
