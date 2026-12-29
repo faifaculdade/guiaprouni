@@ -180,13 +180,29 @@ header{position:sticky;top:2px;z-index:50;background:rgba(255,255,255,.95);backd
 .primary:hover{background:var(--accent-hover)}
 
 .hero-side{display:grid;grid-template-rows:1fr;gap:16px;min-height:620px}
-.photo-card{position:relative;border-radius:12px;overflow:hidden;background:var(--bg-soft);min-height:100%;border:1px solid var(--line)}
-.photo-card .art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.photo-card{
+  position:relative;
+  border-radius:12px;
+  overflow:hidden;
+  background:var(--bg-soft);
+  min-height:100%;
+  border:1px solid var(--line);
+  aspect-ratio:4 / 5;
+}
+.photo-card .art{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  object-position:center;
+}
 .photo-label{position:absolute;z-index:2;left:22px;right:22px;bottom:20px;color:#fff}
 .photo-card:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.7));pointer-events:none}
 .photo-label strong{font:600 24px/1.1 'Space Grotesk';letter-spacing:-.02em;display:block;max-width:340px}
 
-/* ===== STICKER COM BACKGROUND BRANCO E CORES VERDES (ESTILO ORIGINAL) ===== */
+/* ===== STICKER ===== */
 .sticker{
   position:absolute;
   z-index:3;
@@ -317,7 +333,7 @@ header{position:sticky;top:2px;z-index:50;background:rgba(255,255,255,.95);backd
 
 .income{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .income-card{border-radius:12px;overflow:hidden;min-height:300px;position:relative;color:#fff;background:var(--bg-soft);border:1px solid var(--line)}
-.income-card .art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.income-card .art{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
 .income-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent 80%);pointer-events:none}
 .income-content{position:absolute;z-index:2;left:22px;right:22px;bottom:20px}
 .income-content .label{font:600 10px 'Inter';letter-spacing:.12em;text-transform:uppercase;color:#e8f1ec}
@@ -339,7 +355,7 @@ header{position:sticky;top:2px;z-index:50;background:rgba(255,255,255,.95);backd
 .gallery{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:12px}
 .gallery-card{position:relative;min-height:260px;border-radius:12px;overflow:hidden;background:var(--bg-soft);border:1px solid var(--line)}
 .gallery-card:first-child{min-height:350px;grid-row:span 2}
-.gallery-card .art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gallery-card .art{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
 .gallery-card:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.72));pointer-events:none}
 .gallery-text{position:absolute;z-index:2;bottom:18px;left:18px;right:18px;color:#fff}
 .gallery-text small{font:600 10px 'Inter';letter-spacing:.12em;text-transform:uppercase;color:#e8f1ec}
@@ -523,8 +539,12 @@ body.popup-open .progress-top{
   .hero-main{padding:26px;min-height:460px;border-radius:10px}
   .hero h1{font-size:52px;margin:44px 0 20px}
   .hero-desc{font-size:14px}
-  .hero-side{min-height:400px}
-  .photo-card{min-height:360px;border-radius:10px}
+  .hero-side{min-height:auto}
+  .photo-card{
+    min-height:360px;
+    aspect-ratio:4 / 5;
+    border-radius:10px;
+  }
   .section{padding-top:56px;padding-bottom:56px}
   .stats{grid-template-columns:1fr}
   .split{gap:12px}
@@ -562,7 +582,6 @@ body.popup-open .progress-top{
 </head>
 <body>
 
-<!-- TIMELINE À ESQUERDA -->
 <aside class="timeline" id="timeline" aria-label="Progresso de leitura">
   <div class="timeline-track"><span id="readingProgress"></span></div>
   <button class="timeline-dot" data-target="programa" aria-label="O programa"><span class="timeline-label">O programa</span></button>
@@ -614,7 +633,7 @@ body.popup-open .progress-top{
     </div>
     <div class="hero-side">
       <div class="photo-card">
-        <img src="./aula.webp" class="art"></img>
+        <img src="./aula.webp" class="art" alt="Estudantes em sala de aula">
 
         <div class="sticker">
           <b>100% ou 50%</b>
@@ -1030,7 +1049,6 @@ body.popup-open .progress-top{
 <button class="share-btn" onclick="shareGuide(event)">↗ Compartilhar guia</button>
 <div class="toast" id="toast">Link copiado!</div>
 
-<!-- POPUP DE CAPTURA -->
 <div class="modal-overlay" id="captureModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal" id="modalBox">
     <div id="formView">
@@ -1105,10 +1123,8 @@ body.popup-open .progress-top{
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 
-/* ===== CONFIGURAÇÃO ===== */
 const SHEETS_ENDPOINT = 'https://script.google.com/macros/s/AKfycby6i---dAVTj77-t_OLAkBQe72KzrgabUaB6Y3kMrOjMW8L8fkteD1MQu0rB_dmAXb79w/exec';
 
-/* ===== TIMELINE (ESQUERDA) + DOTS ATIVOS + LABEL SÓ AO CLICAR ===== */
 const progressEl = document.getElementById('readingProgress');
 const timelineDots = $$('.timeline-dot');
 const sectionIds = timelineDots.map(d=>d.dataset.target);
@@ -1143,7 +1159,6 @@ timelineDots.forEach(dot=>{
   });
 });
 
-/* ===== MENU MOBILE ===== */
 $('#menuBtn').addEventListener('click',()=>{
   const nav=$('#navlinks');
   const isOpen = nav.style.display==='flex';
@@ -1164,7 +1179,6 @@ $$('#navlinks a').forEach(a=>{
   });
 });
 
-/* ===== CHECKLIST ===== */
 const checks=$$('#checklist input');
 function updateChecks(){
   let count=0;
@@ -1183,7 +1197,6 @@ checks.forEach(c=>c.addEventListener('change',()=>{
 }));
 updateChecks();
 
-/* ===== SIMULADOR DE RENDA ===== */
 const incomeInput  = document.getElementById('incomeValue');
 const familyInput  = document.getElementById('familySize');
 const perPersonEl  = document.getElementById('perPerson');
@@ -1225,7 +1238,6 @@ function calc(){
 window.addEventListener('load',calc);
 calc();
 
-/* ===== COMPARTILHAR ===== */
 async function shareGuide(e){
   if(e)e.preventDefault();
   try{
@@ -1246,7 +1258,6 @@ function showToast(msg='Link copiado!'){
   setTimeout(()=>t.classList.remove('show'),2400);
 }
 
-/* ===== REVEAL ON SCROLL ===== */
 if('IntersectionObserver' in window){
   const obs=new IntersectionObserver(entries=>{
     entries.forEach(entry=>{
@@ -1265,7 +1276,6 @@ if('IntersectionObserver' in window){
   });
 }
 
-/* ===== POPUP DE CAPTURA ===== */
 const CAPTURE_KEY = 'prouni_captured_v1';
 const modal       = document.getElementById('captureModal');
 const formView    = document.getElementById('formView');
